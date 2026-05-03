@@ -23,16 +23,10 @@ public class AdminService {
 
         Map<String, Object> stats = new HashMap<>();
 
-        long totalUsers = profileRepo.count();
+        long totalUsers = recommendationRepo.getTotalUsers();
         long totalRecommendations = recommendationRepo.count();
 
-        long completedProfiles = profileRepo.findAll().stream()
-                .filter(p ->
-                        p.getDomain() != null &&
-                                p.getCareerGoal() != null &&
-                                p.getExperienceLevel() != null
-                )
-                .count();;
+        long completedProfiles = recommendationRepo.getCompletedUsers();
 
         double completionRate = totalUsers == 0 ? 0 :
                 (double) completedProfiles / totalUsers;
@@ -80,6 +74,22 @@ public class AdminService {
             Map<String, Object> map = new HashMap<>();
             map.put("domain", row[0]);
             map.put("count", row[1]);
+            response.add(map);
+        }
+
+        return response;
+    }
+    // 🔹 4. All Courses
+    public List<Map<String, Object>> getAllCourses() {
+
+        List<Object[]> results = recommendationRepo.findPopularCourses();
+
+        List<Map<String, Object>> response = new ArrayList<>();
+
+        for (Object[] row : results) {
+            Map<String, Object> map = new HashMap<>();
+            map.put("name", row[0]);   // course name
+            map.put("count", row[1]);  // selection count
             response.add(map);
         }
 

@@ -14,18 +14,16 @@ import org.springframework.web.bind.annotation.*;
 @RequiredArgsConstructor
 @CrossOrigin(origins = "http://localhost:4200")
 public class ChatController {
-    private final ChatService chatService;
-    private final UserSessionRepository sessionRepo;
+  private final ChatService chatService;
+  private final UserSessionRepository sessionRepo;
 
+  @PostMapping("/session")
+  public UserSession createSession() {
+    return sessionRepo.save(new UserSession());
+  }
 
-    @PostMapping("/session")
-    public UserSession createSession() {
-        return sessionRepo.save(new UserSession());
-    }
-
-    @PostMapping("/chat")
-    public ChatResponse chat(@RequestBody ChatRequest req) throws JsonProcessingException {
-        return chatService.process(req);
-    }
-
+  @PostMapping("/chat")
+  public ChatResponse chat(@RequestBody ChatRequest req) throws JsonProcessingException {
+    return chatService.process(req);
+  }
 }

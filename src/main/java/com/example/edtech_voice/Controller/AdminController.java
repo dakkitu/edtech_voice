@@ -1,10 +1,8 @@
 package com.example.edtech_voice.Controller;
 
 import com.example.edtech_voice.Service.AdminService;
-import org.springframework.web.bind.annotation.CrossOrigin;
-import org.springframework.web.bind.annotation.GetMapping;
-import org.springframework.web.bind.annotation.RequestMapping;
-import org.springframework.web.bind.annotation.RestController;
+import com.example.edtech_voice.Service.RecommendationService;
+import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
 import java.util.Map;
@@ -14,9 +12,10 @@ import java.util.Map;
 @CrossOrigin(origins = "http://localhost:4200")
 public class AdminController {
     private final AdminService adminService;
-
-    public AdminController(AdminService adminService) {
+    private final RecommendationService recommendationService;
+    public AdminController(AdminService adminService, RecommendationService recommendationService) {
         this.adminService = adminService;
+        this.recommendationService = recommendationService;
     }
 
     // 🔹 1. Stats API
@@ -35,5 +34,10 @@ public class AdminController {
     @GetMapping("/domains")
     public List<Map<String, Object>> getDomainStats() {
         return adminService.getDomainStats();
+    }
+
+    @PostMapping("/select-course")
+    public void selectCourse(@RequestParam Long courseId,@RequestParam String sessionId) {
+        recommendationService.markAsSelected(courseId,sessionId);
     }
 }
